@@ -7,4 +7,9 @@ public interface IEmployeService {
     Employe addEmploye(Employe employe);
     Employe updateEmploye(Employe employe);
     void deleteEmploye(Long id);
+
+    Employe desaffecterEmploye(Long idEmploye);
+
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
+
 }

@@ -5,7 +5,7 @@ import tn.esprit.autoloc.zeinebjneneactuary.domain.Agence;
 import tn.esprit.autoloc.zeinebjneneactuary.repository.AgenceRepository;
 import tn.esprit.autoloc.zeinebjneneactuary.service.interfaces.IAgenceService;
 
-
+import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 @Service
@@ -28,6 +28,14 @@ public class AgenceServiceImpl implements IAgenceService {
 
     public Agence updateAgence(Agence agence) {
         return agenceRepository.save(agence);
+    }
+
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    public List<Agence> rechercherNomTerminePar(String nom) {
+        return agenceRepository.findByNomEndingWith(nom);
     }
 
 }

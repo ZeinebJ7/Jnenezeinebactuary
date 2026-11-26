@@ -3,6 +3,7 @@ package tn.esprit.autoloc.zeinebjneneactuary.service.interfaces;
 import tn.esprit.autoloc.zeinebjneneactuary.domain.Agence;
 
 import java.util.Set;
+import java.util.List;
 
 public interface IAgenceService {
 
@@ -15,5 +16,9 @@ public interface IAgenceService {
     Agence updateAgence(Agence agence);
 
     void deleteAgence(Long id);
+
+    List<Agence> rechercherParVille(String ville);
+
+    List<Agence> rechercherNomTerminePar(String nom);
 
 }

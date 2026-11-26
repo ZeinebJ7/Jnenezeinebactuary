@@ -7,6 +7,8 @@ import tn.esprit.autoloc.zeinebjneneactuary.repository.MaintenanceRepository;
 import tn.esprit.autoloc.zeinebjneneactuary.service.interfaces.IMaintenanceService;
 import java.util.HashSet;
 import java.util.Set;
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -33,4 +35,11 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         maintenanceRepository.deleteById(id);
     }
 
+
+    public List<Maintenance> rechercherEntreDeuxDates(
+            LocalDate date1, LocalDate date2) {
+        return maintenanceRepository.findByDateFinBetween(date1, date2);
+    }
+
 }
+

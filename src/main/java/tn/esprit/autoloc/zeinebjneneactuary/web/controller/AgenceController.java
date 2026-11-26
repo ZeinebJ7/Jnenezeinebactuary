@@ -3,7 +3,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.zeinebjneneactuary.domain.Agence;
 import tn.esprit.autoloc.zeinebjneneactuary.service.interfaces.IAgenceService;
-
+import java.util.List;
 import java.util.Set;
 
 @RestController
@@ -45,6 +45,17 @@ public class AgenceController {
         public void deleteAgence(@PathVariable Long id) {
             agenceService.deleteAgence(id);
         }
+
+    @GetMapping("/rechercher/ville")
+    public List<Agence> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    @GetMapping("/rechercher/nom-termine")
+    public List<Agence> rechercherNomTerminePar(@RequestParam String nom) {
+        return agenceService.rechercherNomTerminePar(nom);
+    }
+
 
 }
 

@@ -5,6 +5,8 @@ import tn.esprit.autoloc.zeinebjneneactuary.domain.Reservation;
 import tn.esprit.autoloc.zeinebjneneactuary.service.interfaces.IReservationService;
 
 import java.util.Set;
+import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -36,4 +38,18 @@ public class ReservationController {
     public void deleteReservation(@PathVariable Long id) {
         reservationService.deleteReservation(id);
     }
+
+    @GetMapping("/rechercher/date-debut-apres")
+    public List<Reservation> rechercherApresDateDebut(
+            @RequestParam LocalDate date) {
+        return reservationService.rechercherApresDateDebut(date);
+    }
+
+    @GetMapping("/rechercher/date-fin-avant")
+    public List<Reservation> rechercherAvantDateFin(
+            @RequestParam LocalDate date) {
+        return reservationService.rechercherAvantDateFin(date);
+    }
+
 }
+

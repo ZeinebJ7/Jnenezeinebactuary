@@ -5,6 +5,8 @@ import tn.esprit.autoloc.zeinebjneneactuary.domain.Maintenance;
 import tn.esprit.autoloc.zeinebjneneactuary.service.interfaces.IMaintenanceService;
 
 import java.util.Set;
+import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @AllArgsConstructor
@@ -36,4 +38,12 @@ public class MaintenanceController {
     public void deleteMaintenance(@PathVariable Long id) {
         maintenanceService.deleteMaintenance(id);
     }
+
+    @GetMapping("/rechercher/date-fin-entre")
+    public List<Maintenance> rechercherEntreDeuxDates(
+            @RequestParam LocalDate date1,
+            @RequestParam LocalDate date2) {
+        return maintenanceService.rechercherEntreDeuxDates(date1, date2);
+    }
+
 }

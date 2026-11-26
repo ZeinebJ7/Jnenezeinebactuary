@@ -7,6 +7,8 @@ import tn.esprit.autoloc.zeinebjneneactuary.repository.ReservationRepository;
 import tn.esprit.autoloc.zeinebjneneactuary.service.interfaces.IReservationService;
 import java.util.HashSet;
 import java.util.Set;
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -32,4 +34,14 @@ public class ReservationServiceImpl implements IReservationService {
     public void deleteReservation(Long id) {
         reservationRepository.deleteById(id);
     }
+
+    public List<Reservation> rechercherApresDateDebut(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    public List<Reservation> rechercherAvantDateFin(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
+    }
+
 }
+

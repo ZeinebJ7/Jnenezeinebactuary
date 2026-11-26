@@ -1,0 +1,54 @@
+
+### 1. Rechercher par marque
+GET http://localhost:8081/vehicule/rechercher/marque?marque=Toyota
+
+### 2. Rechercher par categorie
+GET http://localhost:8081/vehicule/rechercher/categorie?categorie=SUV
+
+### 3. Rechercher les vehicules disponibles
+GET http://localhost:8081/vehicule/rechercher/disponibles
+
+### 4. Rechercher les agences par ville
+GET http://localhost:8081/agence/rechercher/ville?ville=Tunis
+
+### 5. Marque contenant Toyota
+GET http://localhost:8081/vehicule/rechercher/marque-contient?marque=Toy
+
+### 6. Modele commencant par Cor
+GET http://localhost:8081/vehicule/rechercher/modele-commence?modele=Cor
+
+### 7. Nom agence terminant par
+GET http://localhost:8081/agence/rechercher/nom-termine?nom=Centre
+
+### 8. Tarif superieur a 100
+GET http://localhost:8081/vehicule/rechercher/tarif-superieur?tarif=100
+
+### 9. Tarif inferieur a 50
+GET http://localhost:8081/vehicule/rechercher/tarif-inferieur?tarif=50
+
+### 10. Tarif superieur ou egal a 80
+GET http://localhost:8081/vehicule/rechercher/tarif-superieur-egal?tarif=80
+
+### 11. Marque ET statut disponible
+GET http://localhost:8081/vehicule/rechercher/marque-statut?marque=Toyota&statut=DISPONIBLE
+
+### 12. Categorie SUV OU BERLINE
+GET http://localhost:8081/vehicule/rechercher/categorie-ou?categorie1=SUV&categorie2=BERLINE
+
+### 13. Marque ET tarif inferieur a 100
+GET http://localhost:8081/vehicule/rechercher/marque-tarif?marque=Toyota&tarif=100
+
+### 14. Reservation apres une date
+GET http://localhost:8081/reservation/rechercher/date-debut-apres?date=2026-11-01
+
+### 15. Reservation avant une date
+GET http://localhost:8081/reservation/rechercher/date-fin-avant?date=2026-12-01
+
+### 16. Maintenance entre deux dates
+GET http://localhost:8081/maintenance/rechercher/date-fin-entre?date1=2026-11-01&date2=2026-12-01
+
+### 17. Disponibles par tarif croissant
+GET http://localhost:8081/vehicule/rechercher/disponibles-trie
+
+### 18. Vehicules par tarif decroissant
+GET http://localhost:8081/vehicule/rechercher/tarif-decroissant
